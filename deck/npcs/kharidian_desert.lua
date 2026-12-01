@@ -94,7 +94,7 @@ Set.cards = {
         id = "dr_nabanik", name = "Dr Nabanik", rarity = "uncommon",
         desc = "The site's manager.",
         art = { npc = "ARCH_KHARIDET_MANAGER", anim = 23780, cam = { pitch = 0.30, dist = 1137, fov = 35, ty = 540 } },
-        tags = { location = { "kharid_et_dig_site", "archaeology_campus" }, skills = { "archaeology" }, category = { "mahjarrat" }, membership = { "f2p" } },
+        tags = { location = { "kharid_et_dig_site", "archaeology_campus" }, skills = { "archaeology" }, category = { "mahjarrat", "site_manager" }, membership = { "f2p" } },
     },
     {
         id = "emir_ali_mirza", name = "Emir Ali Mirza", rarity = "rare",
@@ -115,7 +115,7 @@ Set.cards = {
         tags = { regions = { "misthalin" }, location = { "heart_of_gielinor" }, category = { "avernic", "boss", "monster" }, membership = { "p2p" } },
     },
     { id = "slasher_demon", name = "Slasher Demon", rarity = "uncommon", desc = "Skilled demonic slasher.", art = { npc = "HLM_RIPPER_ELITE", anim = 27766, cam = { yaw = -0.47, pitch = 0.40, dist = 3568, fov = 20, ty = 310, tx = -15, near = 0.25 } }, tags = { regions = { "wilderness" }, skills = { "slayer" }, category = { "chthonian", "monster" }, membership = { "p2p" } } },
-    { id = "the_curator", name = "The Curator", rarity = "uncommon", desc = "A collector, dedicated to discovering and archiving tales.", art = { npc = "GWD2_MINIQUEST_CURATOR_VIS", anim = 18019, cam = { yaw = 0.20, dist = 860, fov = 30, ty = 600, near = 0.50 } }, tags = { regions = { "asgarnia" }, location = { "burthorpe", "heart_of_gielinor" }, category = { "humanoid", "shopkeeper" }, membership = { "p2p" } } },
+    { id = "the_curator", name = "The Curator", rarity = "uncommon", desc = "A collector, dedicated to discovering and archiving tales.", art = { npc = "GWD2_MINIQUEST_CURATOR_VIS", anim = 18019, cam = { yaw = 0.20, dist = 860, fov = 30, ty = 600, near = 0.50 } }, tags = { regions = { "asgarnia" }, location = { "burthorpe", "heart_of_gielinor" }, category = { "humanoid", "shopkeeper" }, membership = { "f2p" } } },
 }
 
 return Set

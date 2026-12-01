@@ -411,6 +411,7 @@ them. Go down the list and stop at the first one that fits:
 | 2 | A pet | **Common** to **legendary**, by how it is got (see below) | Rocky, Trevor, terrier |
 | 3 | A Summoning familiar | **Common** to **epic**, by level and charm (see below) | Spirit wolf, Steel titan |
 | 4 | A Runespan creature (essling, esshound, esswraith) or a Divination wisp or spring | **Common** to **epic**, by the Divination level to harvest it or the Runecrafting level to siphon it, on the familiars' bands (see below) | Soul esswraith, Brilliant wisp, Ancestral energy |
+| 4b | A player-owned farm animal (Manor Farm or the Anachronia ranch) | **Common** to **legendary**, by its species' Farming level, on the farm bands (see below) | Bull, Royal dragon, Pavosaurus rex |
 | 5 | A boss, or a quest boss (one fought in the Dominion Tower) | **Rare** below combat level 100 (most quest and minigame bosses), **epic** from 100, **legendary** from 1000 (the end-game bosses: Nex, Telos, the Rise of the Six). A Mahjarrat or dragonkin boss is never below epic | Delrith, Evil Chicken (rare); Giant mole, General Graardor (epic); Nex, Telos (legendary) |
 | 6 | A Mahjarrat, or a dragonkin with a name or fought as a boss (not their Nodon soldiers) | **Epic** | Lucien, Hazeel, Kerapac, Strisath |
 | 7 | A Slayer monster from Slayer level 10 that is scarce (fewer than 20 spawns) | **Rare** | Wall beast |
@@ -418,7 +419,7 @@ them. Go down the list and stop at the first one that fits:
 | 9 | A role (a cook, a guardsman) in 2 or more quests | **Uncommon** | Cook (Lumbridge) |
 | 10 | A Slayer monster from Slayer level 5 | **Uncommon** | Cave crawler, Cave bug |
 | 11 | Found almost everywhere (60 or more spawns), whatever its level | **Common** | Goblin, Giant rat, Chicken |
-| 12 | A Hunter creature, an NPC to pickpocket or one mined like a rock (the Arc's crablets), with no combat level | **Common** to **epic**, by the Hunter, Thieving or Mining level it needs, on the familiars' bands (see below) | Crimson swift, Kingly impling, Man, Alaea crablet |
+| 12 | A Hunter creature, an NPC to pickpocket or one mined like a rock (the Arc's crablets), with no combat level; or a Hunter creature that can be fought, if its Hunter level rates it higher than its combat level (13, 14) does | **Common** to **epic**, by the Hunter, Thieving or Mining level it needs, on the familiars' bands (see below) | Crimson swift, Kingly impling, Man, Alaea crablet, Chinchompa |
 | 13 | Combat level 100 or more | **Rare** | |
 | 14 | Combat level 30 or more | **Uncommon** | |
 | 15 | A named quest NPC the wiki gives no gender (not an animal) | **Uncommon** | Angurvadal |
@@ -476,6 +477,25 @@ esslings and the body and cosmic esshounds are **common**, the chaos (35) to law
 **uncommon**, the death (65) and blood (77) esswraiths **rare** and the soul esswraith (90) **epic**.
 Wisps read it with the Divination level to harvest them, from their examine (an enriched wisp the
 same as its plain one): the pale (1) and bright (20) wisps are **common**, the brilliant (80) **rare**.
+
+Player-owned farm animals go by the Farming level their species needs, from the Animals table on
+the [Player-owned farm](https://runescape.wiki/w/Player-owned_farm) and
+[Anachronia Dinosaur Farm](https://runescape.wiki/w/Anachronia_Dinosaur_Farm) pages. Every breed
+and breeding exclusive takes its species' level (the Jackalope a rabbit's, Scimitops lucidum a
+scimitops'). Farming goes to 120, so these bands reach further than the familiars'. They are
+weighted toward the bottom, and stop at **epic**:
+
+| Farming level | Rarity | For example |
+|---|---|---|
+| Under 64 | **Common** | Rabbits, chickens, sheep, frogs, cows, chinchompas |
+| 64 to 96 | **Uncommon** | Spiders, yaks, jadinkos, zygomites, dragons (92) |
+| 97 to 111 | **Rare** | Varanusaurs (97) to asciatops (110) |
+| 112 or more | **Epic** | Corbicula rexes (112), oculi apoterrasaurs, malletops, pavosaurus rexes (118) |
+
+A shiny animal (the wiki's [Shiny animals](https://runescape.wiki/w/Shiny_animals) list) is one
+rarity higher than its species: the Jackalope and Golden ewe are **uncommon**, the Araxyte spider
+and Royal dragon **rare**, the Scimitops lucidum **epic**, and the lucidums of the top four
+dinosaurs (Corbicula lucidum to Pavosaurus lucidum) **legendary**.
 
 Pets (the first that fits):
 
@@ -618,7 +638,11 @@ kind of card you are making. Some words only appear after another is picked (see
 category for an item").
 
 **Membership.** Tag every new card `f2p` or `p2p`, for an NPC or an item. It is one word, from the wiki's
-"Members" line (Yes is `p2p`, No is `f2p`): the wiki tool suggests it, and the Card Builder has **F2P** and **P2P**
+"Members" line (Yes is `p2p`, No is `f2p`). For an NPC it means whether a free-to-play player can meet them
+now: `f2p` if any version still in the game is free to play (Vannaka has a free-to-play Edgeville version),
+otherwise `p2p`. Past one-off events don't count (Gee'ka's version from The Bird and the Beast world event,
+Death's dated Halloween events); yearly events that come back do (Harvest Hollow, the Spring Festival).
+The wiki tool suggests it, and the Card Builder has **F2P** and **P2P**
 buttons beside the rarity. Pressing the one that is on turns it off. A card with neither is left as it is
 (older cards are not tagged yet).
 

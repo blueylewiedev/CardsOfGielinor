@@ -617,6 +617,13 @@ def find_template(text, names):
     return None, None
 
 
+def box_names(fields):
+    """Every name an infobox gives, in lower case: its name and each version's (name1, name2...).
+    A box is named for the page if any of them is its title: Tarshak's NPC box names its main
+    version "Tarshak?" (defver 3), and its first "Tarshak"."""
+    return {plain(v).strip().lower() for k, v in fields.items() if re.fullmatch(r"name\d*", k) and plain(v).strip()}
+
+
 def npc_infobox(page):
     """A page's NPC or monster infobox, as (kind, fields), or (None, None). A page with several
     whose first is named for something else uses the one named as the page, with the first one's
@@ -624,14 +631,14 @@ def npc_infobox(page):
     (his location is the first's); the Cat page starts with the Kitten. (A boss talked to, then
     fought, keeps its first: both have its name, or the first has none.)"""
     title = page.get("title", "").lower()
-    named = lambda fields: plain(first_version(fields, "name")).lower() in ("", title)
+    named = lambda fields: not box_names(fields) or title in box_names(fields)
     found = [(kind, template_fields(inside))
              for kind, inside in find_templates(page.get("text", ""), ["Infobox NPC", "Infobox Monster"], kinds=True)]
     if not found:
         return None, None
     kind, fields = found[0]
     for other_kind, other in found[1:]:
-        if not named(fields) and plain(first_version(other, "name")).lower() == title:
+        if not named(fields) and title in box_names(other):
             return other_kind, {**fields, **other}
     return kind, fields
 
@@ -679,7 +686,7 @@ def other_infoboxes(page, fields, any_name=False):
     title = strip_bracket(page.get("title", "")).lower()
     return [box for box in infoboxes(page.get("text", ""))
             if not (box.items() <= fields.items() or fields.items() <= box.items())
-            and (any_name or plain(first_version(box, "name")).lower() in ("", title))]
+            and (any_name or not box_names(box) or title in box_names(box))]
 
 
 def find_templates(text, names, kinds=False):
@@ -728,11 +735,25 @@ def links(value):
     return [m.strip() for m in re.findall(r"\[\[([^|\]#]+)", value or "")]
 
 
+# A stand-in the game fills with the player's name: "[Name] Claus", the snow imp follower.
+PLACEHOLDER = re.compile(r"\[(player )?name\]", re.I)
+
+
+def version_keys(fields, key):
+    """The keys of a field to read for the infobox's main version, in order: its defver's (Gee'ka's
+    defver = 2 is her Archaeology version, not version 1's Armadylean golem master from a world
+    event), then key1, then the plain key."""
+    default = plain(fields.get("defver", "")).strip()
+    return ([key + default] if default.isdigit() else []) + [key + "1", key]
+
+
 def first_version(fields, key):
-    """A field of the infobox's first version: key1, or the plain key."""
-    for name in (key + "1", key):
-        if fields.get(name, "").strip() not in ("", "No", "no"):
-            return fields[name]
+    """A field of the infobox's main version (see version_keys), passing over a value with a
+    stand-in for the player's name (see PLACEHOLDER)."""
+    for name in version_keys(fields, key):
+        value = fields.get(name, "")
+        if value.strip() not in ("", "No", "no") and not PLACEHOLDER.search(value):
+            return value
     return ""
 
 
@@ -889,7 +910,7 @@ RACE_WORDS = {
 # Races that say nothing worth a category word of their own. (Creatures of their own kind are here
 # too: one fought is tagged monster from its infobox anyway, and a pet of the kind has no need of it.)
 RACE_NOT_WORDS = {"unknown", "other", "none", "n_a",
-                  "airut", "aquanites", "ascension_members", "aviansie", "basilisks", "bunyip", "centaur", "dark_beast",
+                  "airut", "aquanites", "ascension_members", "basilisks", "bunyip", "centaur", "dark_beast",
                   "dust_devil", "grotworm", "karamthulhu", "kurask", "stalker", "turoth", "wyrm", "wyvern"}
 
 # Skills from the page's wiki categories (a whole category name).
@@ -911,6 +932,15 @@ CATEGORY_WORDS = {
 # the gods they speak for as well).
 CATEGORY_EXACT_WORDS = {"cooks": ("cook", None), "archaeological collectors": ("archaeology_collector", None),
                         "god emissaries": ("emissary", "god"), "witches": ("witch", None)}
+# The Archaeology dig sites' managers (Gee'ka, Zanik, Dr Nabanik...), tagged site_manager: the pages the
+# wiki's "Site manager" page lists, read in main (see site_managers).
+SITE_MANAGER_PAGE = "Site manager"
+SITE_MANAGERS = set()
+
+
+def site_managers(page):
+    """The pages a disambiguation page's list items link to first ("* [[Gee'ka]] at the ...")."""
+    return {title.strip() for title in re.findall(r"^\*\s*\[\[([^|\]#]+)", page.get("text", ""), re.M)}
 
 
 # Item category words suggested by the equipment slot (Infobox Bonuses' slot).
@@ -1170,6 +1200,20 @@ def quest_only(page, fields):
 # the isles' versions of the bakami, but with names and Hunter levels of their own.
 SKIPPED_UNCHARTED_ISLES = "an Uncharted Isles copy of another monster"
 
+# The farms' young animals: the eggs, babies, chicks, lambs, calves, bunnies, spiderlings and
+# sporelings that grow into the grown animals, which have the cards. Only pages filed under a farm
+# (the player-owned farm or the Anachronia ranch), and not its pets or Baby Shakes, a troll buyer.
+SKIPPED_FARM_YOUNG = "a farm animal's young (the grown animal has the card)"
+FARM_YOUNG = re.compile(r"^Baby (?!Shakes\b)|\b(egg|calf|lamb|chick|bunny|spiderling|sporeling)\b", re.I)
+
+
+def farm_young(page):
+    """True for a farm animal's young (see FARM_YOUNG)."""
+    categories = set(page.get("categories", []))
+    return (bool(categories.intersection(FARM_PAGES)) and not PET_CATEGORIES & categories
+            and FARM_YOUNG.search(strip_bracket(page.get("title", ""))) is not None)
+
+
 # Heist's disguises, the NPCs the robbers can "Take form" of ("Kharidian guard", "Ahrim the Blighted
 # (Heist)"): copies of NPCs from elsewhere. Not Heist's own NPCs (Sir Vyvin, filed under it too).
 SKIPPED_HEIST = "a Heist disguise (a copy of an NPC from elsewhere)"
@@ -1428,6 +1472,8 @@ def candidate(page, names, words, price=None, drop=None):
         return None, skipped
     if "Uncharted Isles" in page.get("categories", []) and page.get("title", "").endswith(" (Uncharted Isles)"):
         return None, SKIPPED_UNCHARTED_ISLES
+    if farm_young(page):
+        return None, SKIPPED_FARM_YOUNG
     text = page.get("text", "")
     # An NPC's infobox; a pet with only a pet infobox (the terrier, the Golden gnome) has that one;
     # an object pet whose page only has an item infobox (Eek) is the NPC named like it, with that
@@ -1513,12 +1559,45 @@ def grown_up(page, fields):
     return swapped
 
 
+# Versions of an NPC a player can't meet any more, though the wiki doesn't mark them removed: a
+# one-off event dated by its year ("2011 Christmas event", "2026 April Fools"; not a yearly one
+# "since 2021", like the Spring Festival), a "historical" look, or a world event that is over (The
+# Bird and the Beast, the Battle of Lumbridge and its crater camp, Zamorak's demon invasion).
+# Yearly events that come back (Harvest Hollow, the Spring Festival) still count.
+PAST_VERSION = re.compile(r"historical|april fools|(?<!since )\b(19|20)\d\d\b|the bird and the beast"
+                          r"|battle of lumbridge|lumbridge crater|demon invasion", re.I)
+# The same world events, in the update a version came with (its name may not say: Armadyl's
+# "Giant (Armadyl's Tower)" came with "The Bird and the Beast - World Event 2"). Not the year: an
+# update's name is often dated.
+PAST_UPDATE = re.compile(r"world event|the bird and the beast|battle of lumbridge|demon invasion", re.I)
+
+
 def membership_tag(fields, notes):
-    """The membership tag word for an infobox's `members` field: ["p2p"] for Yes, ["f2p"] for No,
-    and [] (with a note) when the wiki does not say. The wiki lists several versions of some pages
-    with different answers; the first version's is used."""
+    """The membership tag word: whether a free-to-play player can meet this NPC (or use this item).
+    ["f2p"] if any version still in the game says members = No, else ["p2p"] if one says Yes, and
+    [] (with a note) when the wiki does not say. A version still in the game is one not removed
+    (removal2 = a date), not a past event (PAST_VERSION), and that has a location or a map:
+    Gee'ka's version from The Bird and the Beast, a world event long over, doesn't make her f2p;
+    Leela, still in Draynor Village in one version, is f2p. A page none of whose versions shows that (an
+    item, which has no location) goes by its main version's answer (its defver's, else the first's)."""
     # (not first_version: that skips "No", which is an answer here)
-    value = next((plain(fields[k]).lower() for k in ("members1", "members") if plain(fields.get(k, ""))), "")
+    def answer(key):
+        return plain(fields.get(key, "")).strip().lower()
+
+    numbers = sorted({k[len("members"):] for k in fields if re.fullmatch(r"members\d+", k)}
+                     | {k[len("version"):] for k in fields if re.fullmatch(r"version\d+", k)}, key=int)
+    gone = set(removed_versions(fields)) | {n for n in numbers
+                                             if PAST_VERSION.search(plain(fields.get("version" + n, "")))
+                                             or PAST_UPDATE.search(plain(fields.get("update" + n, "")))}
+    current = [n for n in numbers if n not in gone
+               and (answer("location" + n) or answer("location")
+                    or (answer("map" + n) or answer("map")) not in ("", "no"))]
+    values = [answer("members" + n) or answer("members") for n in current]
+    if any(v.startswith("no") for v in values):
+        return ["f2p"]
+    if any(v.startswith("yes") for v in values):
+        return ["p2p"]
+    value = next((answer(k) for k in version_keys(fields, "members") if answer(k)), "")
     if value.startswith("yes"):
         return ["p2p"]
     if value.startswith("no"):
@@ -2188,8 +2267,7 @@ GEP_MARK = "@@"      # put round each answer so they can be told apart
 def price_name(fields, title):
     """The name to ask the Grand Exchange price of: the infobox's default version, else its first
     name, else the page title. None if the name can't go in a template call."""
-    default = plain(fields.get("defver", ""))
-    name = (plain(fields.get("name" + default, "")) if default else "") or plain(first_version(fields, "name")) or title
+    name = plain(first_version(fields, "name")) or title
     return None if re.search(r"[|={}]", name) else name
 
 
@@ -2840,6 +2918,65 @@ def gathered_rarity(page):
     return None
 
 
+# Player-owned farm animals (Manor Farm's and the Anachronia ranch's), rated by the Farming level
+# their species needs, from the "Animals" table on each farm's page: every breed and breeding
+# exclusive takes its species' level. Farming goes to 120 and the ranch's dinosaurs to 118, so
+# these bands reach further than the familiars', and stop at epic (the top four dinosaurs, from
+# the corbicula rex at 112). They are set to weight the animals toward the bottom (about 37
+# common, 33 uncommon, 24 rare, 16 epic, 4 legendary of the 114 breeds). A shiny (the wiki's
+# "Shiny animals" list: the Jackalope, the Royal dragon, the lucidum dinosaurs) is one rarity
+# higher, so only a shiny can be legendary.
+FARM_PAGES = ["Player-owned farm", "Anachronia Dinosaur Farm"]     # (and the wiki categories of their pages)
+SHINY_PAGE = "Shiny animals"
+FARM_BANDS = [(112, "epic"), (97, "rare"), (64, "uncommon")]
+FARM_LEVELS = {}            # animal page -> its species' Farming level, read in main (see farm_levels)
+FARM_SHINIES = set()        # the shiny animals' pages, read in main (see shiny_animals)
+FARM_LINK = re.compile(r"\[\[([^|\]#]+)[^\]]*\]\]|\{\{\s*plink\s*\|([^|}]+)")
+
+
+def shiny_animals(page):
+    """The pages of the shiny animals listed on the wiki's "Shiny animals" page."""
+    text = page.get("text", "")
+    listed = text[text.find("==List of shiny animals=="):] if "==List of shiny animals==" in text else ""
+    return {title.strip() for title in re.findall(r"\{\{\s*Plinkt\s*\|([^|}]+)", listed)}
+
+
+def farm_levels(farm_pages):
+    """{ page title: Farming level } from the first table under each farm page's "Animals"
+    heading: a species' rows (a rowspan) give its level once, and every page linked in them takes
+    it. (Its other links, to places and drops, are no animal's page: farm_rarity only rates pages
+    with an Animal infobox.)"""
+    levels = {}
+    for page in farm_pages:
+        text = page.get("text", "")
+        start = text.find("==Animals==")
+        table = re.search(r"\{\|.*?\n\|\}", text[start:], re.S) if start >= 0 else None
+        level = None
+        for row in re.split(r"\n\|-", table.group(0) if table else ""):
+            found = re.search(r"Skill clickpic\|Farming\|(\d+)", row)
+            if found:
+                level = int(found.group(1))
+            if level is None:
+                continue
+            for linked, plinked in FARM_LINK.findall(row):
+                title = (linked or plinked).strip()
+                levels.setdefault(title[:1].upper() + title[1:], level)
+    return levels
+
+
+def farm_rarity(page):
+    """A player-owned farm animal's rarity by its species' Farming level, and why; or None if the
+    page is not one (it has no Animal infobox, or the farms' tables don't list it). A shiny is one
+    rarity above its species'."""
+    level = FARM_LEVELS.get(page["title"])
+    if level is None or "Infobox Animal" not in page.get("text", ""):
+        return None
+    rarity = band(level, FARM_BANDS)
+    if page["title"] in FARM_SHINIES:
+        return RARITIES[RARITIES.index(rarity) + 1], f"a shiny farm animal raised at Farming level {level} ({rarity} + 1)"
+    return rarity, f"a farm animal raised at Farming level {level}"
+
+
 def skill_level_rarity(page):
     """The rarity of a Hunter creature, an NPC to pickpocket or one mined like a rock (the Arc's
     crablets: an alaea crablet needs 97 Mining), by the level it needs (its "Hunter info", "Thieving
@@ -3031,6 +3168,8 @@ NPC_RARITY = {
     # (not filed as a boss, and his first version is Nomad's Requiem at 699; Memory of Nomad is 1001)
     "Nomad": ("legendary", "Nomad, whose Memory of Nomad fight is combat level 1001"),
     "Meerkats": ("rare", "a familiar only from Treasure Trails"),
+    # (caught at Hunter 71, which would make it rare, but met everywhere; "Imp (God Wars Dungeon)" too)
+    "Imp": ("common", "an imp, found all over (though caught at Hunter 71)"),
     "Ghast (familiar)": ("epic", "the Ghast familiar"),
     # Sellers of the capes above a skillcape (a skillcape's seller, a skill master, is rare): none
     # is filed as a skill master. (The 120 master skillcapes are sold by the skill masters; the
@@ -3175,7 +3314,7 @@ def rules_rarity(page, fields, character, named, words):
     pet = pet_rarity(page)
     if pet is not None:
         return pet
-    by_skill = familiar_rarity(page) or gathered_rarity(page)
+    by_skill = familiar_rarity(page) or gathered_rarity(page) or farm_rarity(page)
     if by_skill is not None:
         return by_skill
     if boss:
@@ -3215,15 +3354,17 @@ def rules_rarity(page, fields, character, named, words):
         return "uncommon", f"a Slayer monster of level {slayer}" + (f" with {spawns} spawns" if slayer >= 10 else "")
     if spawns >= 60:
         return "common", f"{spawns} spawns"
-    # A Hunter creature or an NPC to pickpocket, by the level it needs, if it has no combat level
-    # (one that can be fought, like the imp, is rated by that below).
-    by_level = skill_level_rarity(page) if level == 0 else None
-    if by_level is not None:
+    # A Hunter creature or an NPC to pickpocket, by the level it needs, if it has no combat level.
+    # One that can be fought goes by its combat level (below), unless it is a Hunter creature whose
+    # Hunter level rates it higher: the chinchompas, fought at combat level 1 and 2, are caught at
+    # Hunter 53 and 63. (Not one to pickpocket: a guard fought at 20 stays common.)
+    by_level = skill_level_rarity(page)
+    by_combat = "rare" if level >= 100 else "uncommon" if level >= 30 else "common"
+    hunter = find_template(text, ["Hunter info"])[1] is not None
+    if by_level is not None and (level == 0 or (hunter and RARITIES.index(by_level[0]) > RARITIES.index(by_combat))):
         return by_level
-    if level >= 100:
-        return "rare", f"combat level {level}"
-    if level >= 30:
-        return "uncommon", f"combat level {level}"
+    if by_combat != "common":
+        return by_combat, f"combat level {level}"
     # (with no gender the rules above don't see it as a character: Angurvadal, a sword)
     if (quests and not character and "Quest NPCs" in categories and race not in ANIMAL_RACES
             and not is_role(page["title"])):
@@ -3408,6 +3549,8 @@ def npc_candidate(page, kind, fields, names, words):
         word, unless = CATEGORY_EXACT_WORDS.get(wiki_category.lower(), (None, None))
         if word and word in words["category"] and word not in category and unless not in category:
             category.append(word)
+    if page["title"] in SITE_MANAGERS and "site_manager" not in category:
+        category.append("site_manager")
     if kind == "Infobox Monster" and "monster" not in category:
         category.append("monster")
     if category:
@@ -3933,6 +4076,10 @@ def main():
     QUEST_DIFFICULTY.update(quest_difficulties(wiki, args.refresh))
     QUEST_BASES.update(map(quest_base, QUEST_DIFFICULTY))
     SLAYER_RACES.update(slayer_races(wiki, args.refresh))
+    lists = fetch_pages(wiki, FARM_PAGES + [SHINY_PAGE, SITE_MANAGER_PAGE], args.refresh)
+    FARM_LEVELS.update(farm_levels(lists[title] for title in FARM_PAGES if title in lists))
+    FARM_SHINIES.update(shiny_animals(lists.get(SHINY_PAGE, {})))
+    SITE_MANAGERS.update(site_managers(lists.get(SITE_MANAGER_PAGE, {})))
     PLACE_REGIONS.update(place_regions(json.loads(f.read_text(encoding="utf-8")) for f in (CACHE / "pages").glob("*.json")))
     # The other places of NPCs the wiki gives no region: their own pages give theirs (fetched once).
     unplaced = places_without_region(pages.values())

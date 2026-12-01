@@ -1016,13 +1016,13 @@ Set.cards = {
         id = "vala", name = "Vala", rarity = "uncommon",
         desc = "Seemingly the leader of the cult.",
         art = { npc = "WILDY_PVP_TOGGLE_NPC", anim = 18019, cam = { yaw = 0.20, dist = 1034, fov = 30, ty = 600, near = 0.25 } },
-        tags = { location = { "dungeon_of_disorder", "edgeville" }, skills = { "thieving" }, category = { "humanoid" }, membership = { "p2p" } },
+        tags = { location = { "dungeon_of_disorder", "edgeville" }, skills = { "thieving" }, category = { "humanoid" }, membership = { "f2p" } },
     },
     {
         id = "vannaka", name = "Vannaka", rarity = "uncommon",
         desc = "He looks dangerous!",
         art = { npc = "SLAYER_MASTER_3", anim = 2691, cam = { dist = 1306, fov = 20, ty = 600, tx = 20 } },
-        tags = { location = { "edgeville", "edgeville_dungeon" }, skills = { "slayer" }, category = { "humanoid", "shopkeeper", "skill_trainer" }, membership = { "p2p" } },
+        tags = { location = { "edgeville", "edgeville_dungeon" }, skills = { "slayer" }, category = { "humanoid", "shopkeeper", "skill_trainer" }, membership = { "f2p" } },
     },
     {
         id = "wandering_ramokee", name = "Wandering Ramokee", rarity = "uncommon",
@@ -1221,7 +1221,7 @@ Set.cards = {
         id = "no_gums_murray", name = "'No Gums' Murray", rarity = "uncommon",
         desc = "No doot doot.",
         art = { npc = "QUEST_NECROMANCY_CITY_BAND_TRUMPETER", anim = 28371, cam = { yaw = -0.04, pitch = 0.30, dist = 1376, fov = 35, ty = 379, tx = -11 } },
-        tags = { location = { "city_of_um", "harvest_hollow" }, category = { "undead" }, membership = { "p2p" } },
+        tags = { location = { "city_of_um", "harvest_hollow" }, category = { "undead" }, membership = { "f2p" } },
     },
     {
         id = "1337sp34kr", name = "1337sp34kr", rarity = "uncommon",
@@ -1797,7 +1797,7 @@ Set.cards = {
         id = "closure", name = "Closure", rarity = "rare",
         desc = "A writer of ghostly tales.",
         art = { npc = "MINIQUEST_OUT1_CLOSURE_CHILD", anim = 18019, cam = { yaw = 0.01, pitch = 0.30, dist = 1137, fov = 29, ty = 542, tx = 8, near = 0.25 } },
-        tags = { location = { "death_s_office", "closure_s_study", "draynor" }, category = { "undead" }, membership = { "f2p" } },
+        tags = { location = { "death_s_office", "closure_s_study", "draynor" }, category = { "undead" }, membership = { "p2p" } },
     },
     {
         id = "coordinator", name = "Co-ordinator", rarity = "uncommon",
@@ -2768,10 +2768,10 @@ Set.cards = {
         tags = { location = { "exam_centre" }, skills = { "archaeology" }, category = { "humanoid" }, membership = { "f2p" } },
     },
     {
-        id = "hebe", name = "Hebe", rarity = "rare",
-        desc = "Someone here to help?",
+        id = "hebe", name = "Adrasteia", rarity = "rare",
+        desc = "Basilissa of the Saradominist Kingdoms.",
         art = { npc = "MINIQUEST_AFTERMATH_ADRASTEIA", anim = 34736, cam = { yaw = -0.17, dist = 860, fov = 30, ty = 600, near = 0.25 } },
-        tags = { location = { "archaeology_campus", "senntisten" }, category = { "humanoid" }, membership = { "p2p" } },
+        tags = { location = { "white_knights_castle" }, category = { "humanoid" }, membership = { "p2p" } },
     },
     {
         id = "helda", name = "Helda", rarity = "uncommon",
@@ -2817,7 +2817,7 @@ Set.cards = {
         id = "historian_minas", name = "Historian Minas", rarity = "uncommon",
         desc = "Seth Minas - an aged expert in Gielinorian history.",
         art = { npc = "DIGSITE_2019_SITE_MANAGER", anim = 16453, cam = { yaw = 0.39, dist = 860, fov = 30, ty = 600, near = 0.25 } },
-        tags = { location = { "varrock", "archaeology_guild" }, category = { "humanoid" }, membership = { "p2p" } },
+        tags = { location = { "varrock", "archaeology_guild" }, category = { "humanoid", "site_manager" }, membership = { "p2p" } },
     },
     {
         id = "hopeless_creature", name = "Hopeless creature", rarity = "uncommon",
@@ -3387,7 +3387,7 @@ Set.cards = {
         id = "movario", name = "Movario", rarity = "uncommon",
         desc = "He knows a thousand arcane secrets.",
         art = { npc = "DORGESH_DARK_WIZARD_THERE", anim = 6075, cam = { yaw = 0.20, dist = 860, fov = 30, ty = 600, near = 0.25 } },
-        tags = { location = { "dorgesh_kaan", "infernal_source_dig_site" }, skills = { "archaeology", "thieving" }, category = { "humanoid", "wizard" }, membership = { "p2p" } },
+        tags = { location = { "dorgesh_kaan", "infernal_source_dig_site" }, skills = { "archaeology", "thieving" }, category = { "humanoid", "wizard", "site_manager" }, membership = { "p2p" } },
     },
     {
         id = "mr_pinsworth", name = "Mr Pinsworth", rarity = "uncommon",
@@ -3711,7 +3711,7 @@ Set.cards = {
         id = "rat_city_of_um", name = "Rat (City of Um)", rarity = "common",
         desc = "Cheesed off with Rasial.",
         art = { npc = "NECRO_HUB_RAT", anim = 35409, cam = { yaw = -0.48, pitch = 0.30, dist = 493, fov = 35, ty = 40 } },
-        tags = { location = { "city_of_um" }, category = { "undead" }, membership = { "p2p" } },
+        tags = { location = { "city_of_um" }, category = { "undead" }, membership = { "f2p" } },
     },
     {
         id = "reese", name = "Reese", rarity = "uncommon",
@@ -4119,7 +4119,7 @@ Set.cards = {
         id = "the_spirit_of_rhythm", name = "The Spirit of Rhythm", rarity = "uncommon",
         desc = "It's your manifest destiny.",
         art = { npc = "QUEST_NECROMANCY_CITY_BAND_DRUMMER_NO_DRUMS", model = 128796, anim = 35441, cam = { yaw = 0.33, pitch = 0.30, dist = 1831, fov = 35, ty = 328, tx = -22 } },
-        tags = { location = { "city_of_um", "harvest_hollow" }, category = { "phantom" }, membership = { "p2p" } },
+        tags = { location = { "city_of_um", "harvest_hollow" }, category = { "phantom" }, membership = { "f2p" } },
     },
     {
         id = "thias_leacke", name = "Thias Leacke", rarity = "common",
@@ -4711,7 +4711,7 @@ Set.cards = {
         id = "zommy_brains_walker", name = "Zommy 'Brains' Walker", rarity = "uncommon",
         desc = "Will play for brains.",
         art = { npc = "QUEST_NECROMANCY_CITY_BAND_PIANIST_NO_PIANO", anim = 35406, cam = { pitch = 0.30, dist = 1137, fov = 35, ty = 461, tx = -38, near = 0.25 } },
-        tags = { location = { "city_of_um", "harvest_hollow" }, category = { "undead" }, membership = { "p2p" } },
+        tags = { location = { "city_of_um", "harvest_hollow" }, category = { "undead" }, membership = { "f2p" } },
     },
     {
         id = "dr_harlow", name = "Dr Harlow", rarity = "uncommon",
@@ -4743,6 +4743,7 @@ Set.cards = {
         art = { npc = "ARIANE1_ELLARON_APPEARANCE", anim = 808, cam = { yaw = 0.02, dist = 860, fov = 23, ty = 670, tx = -5, near = 0.25 } },
         tags = { location = { "wizards_tower" }, category = { "humanoid", "wizard" }, membership = { "f2p" } },
     },
+    { id = "senecianus", name = "Senecianus", rarity = "uncommon", desc = "A former citizen of Senntisten.", art = { npc = "HOUSE_SENECIANUS_FRIENDLY_NAMED", anim = 24807, cam = { yaw = 0.35, dist = 2416, ty = 632, tx = 17, near = 0.25 } }, tags = { location = { "gulvas_mansion", "senntisten" }, category = { "chthonian" }, membership = { "f2p" } } },
 }
 
 return Set

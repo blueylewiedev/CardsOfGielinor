@@ -580,7 +580,7 @@ Set.cards = {
         id = "frog_herald", name = "Frog Herald", rarity = "common",
         desc = "Speaks on behalf of the Royal Frog.",
         art = { npc = "MACRO_FROG_CRIER", anim = 1796, cam = { pitch = 0.30, dist = 1137, fov = 35, ty = 220 } },
-        tags = { location = { "enchanted_valley" }, category = { "animal" }, membership = { "f2p" } },
+        tags = { location = { "enchanted_valley" }, category = { "animal" }, membership = { "p2p" } },
     },
     {
         id = "fruit_bat", name = "Fruit bat", rarity = "rare",
@@ -764,7 +764,7 @@ Set.cards = {
         id = "gorajo_hoardstalker", name = "Gorajo hoardstalker", rarity = "rare",
         desc = "A guardian of the sinkhole.",
         art = { npc = "RAND_DND_GORAJO", anim = 19687, cam = { pitch = 0.30, dist = 1504, fov = 35, ty = 280 } },
-        tags = { location = { "sinkholes" }, category = { "gorajo" }, membership = { "p2p" } },
+        tags = { location = { "sinkholes" }, category = { "gorajo" }, membership = { "f2p" } },
     },
     {
         id = "grenwall", name = "Grenwall", rarity = "rare",
@@ -1460,7 +1460,7 @@ Set.cards = {
         id = "captain_errdo", name = "Captain Errdo", rarity = "uncommon",
         desc = "Up up and away!",
         art = { npc = "PILOT_GRAND_TREE_DURINGQUEST", anim = 37961, cam = { yaw = -0.20, dist = 548, fov = 55, ty = 340 } },
-        tags = { location = { "grand_tree", "varrock", "tree_gnome_stronghold" }, category = { "humanoid" }, membership = { "p2p" } },
+        tags = { location = { "grand_tree", "varrock", "tree_gnome_stronghold" }, category = { "humanoid" }, membership = { "f2p" } },
     },
     {
         id = "drunken_dwarf", name = "Drunken Dwarf", rarity = "rare",
@@ -1508,7 +1508,7 @@ Set.cards = {
         id = "armadyl", name = "Armadyl", rarity = "legendary",
         desc = "The god of justice.",
         art = { npc = "SLISKE1_ARMADYL", anim = 21761, cam = { yaw = -0.23, dist = 666, ty = 858, tx = 29 } },
-        tags = { location = { "empyrean_citadel", "armadyl_s_tower", "sliske_s_endgame" }, category = { "god" }, membership = { "p2p" } },
+        tags = { location = { "empyrean_citadel", "armadyl_s_tower", "sliske_s_endgame" }, category = { "aviansie", "god" }, membership = { "p2p" } },
     },
     {
         id = "sheep_2", name = "Sheep", rarity = "common",
