@@ -97,6 +97,7 @@ Set.cards = {
     },
     
     { id = "bork", name = "Bork", rarity = "uncommon", desc = "That's one big Ork...", art = { npc = "TMF_BORK", anim = 8753, cam = { yaw = 0.16, pitch = 0.30, dist = 3595, fov = 30, ty = 780, near = 0.25 } }, tags = { location = { "chaos_tunnels", "bandos_arena_yu_biusk" }, skills = { "slayer" }, category = { "ork", "monster" }, membership = { "p2p" } } },
+    { id = "goth_leprechaun", name = "Goth leprechaun", rarity = "common", desc = "Looks after your Farming tools.", art = { npc = "SUM1_GOTH_LEPRECHAUN", anim = 5808, cam = { yaw = -0.30, pitch = 0.30, dist = 1034, fov = 35, ty = 322, tx = 15, near = 0.25 } }, tags = { location = { "manor_farm" }, skills = { "farming" }, category = { "leprechaun" }, membership = { "p2p" } } },
 }
 
 return Set

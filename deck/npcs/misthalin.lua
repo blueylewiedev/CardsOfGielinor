@@ -2535,7 +2535,11 @@ Set.cards = {
         id = "ghost_sos", name = "Ghost (SoS)", rarity = "uncommon",
         desc = "Eeek! A ghost!",
         art = { npc = "SOS_DEATH_GHOST", anim = 5538, cam = { yaw = -0.26, pitch = 0.30, dist = 1137, fov = 35, ty = 486 } },
-        tags = { location = { "stronghold_of_security" }, category = { "undead", "monster" }, membership = { "f2p" } },
+        variants = {
+            { npc = "SOS_DEATH_GHOST", name = "Ghost (SoS)" },
+            { npc = "ZAMORAKGHOST", name = "Ghost (Ourania Runecrafting Altar)" },
+        },
+        tags = { location = { "stronghold_of_security", "ourania_runecrafting_altar", "ourania_cave" }, category = { "undead", "monster" }, membership = { "f2p" } },
     },
     {
         id = "ghost_cat", name = "Ghost cat", rarity = "common",
@@ -4744,6 +4748,8 @@ Set.cards = {
         tags = { location = { "wizards_tower" }, category = { "humanoid", "wizard" }, membership = { "f2p" } },
     },
     { id = "senecianus", name = "Senecianus", rarity = "uncommon", desc = "A former citizen of Senntisten.", art = { npc = "HOUSE_SENECIANUS_FRIENDLY_NAMED", anim = 24807, cam = { yaw = 0.35, dist = 2416, ty = 632, tx = 17, near = 0.25 } }, tags = { location = { "gulvas_mansion", "senntisten" }, category = { "chthonian" }, membership = { "f2p" } } },
+    { id = "gilly_willikers", name = "Gilly Willikers", rarity = "uncommon", desc = "That's Mr. G. Willikers to you.", art = { npc = "RAFFLE2015_WANDER", anim = 808, cam = { yaw = -0.37, dist = 860, fov = 30, ty = 624, tx = 3, near = 0.25 } }, tags = { location = { "empyrean_citadel", "piscatoris_fishing_colony" }, category = { "humanoid" }, membership = { "p2p" } } },
+    { id = "mordaut_jr", name = "Mordaut Jr.", rarity = "common", desc = "A professor in the making.", art = { npc = "EVENT16_MORDAUT_JR", anim = 32666, cam = { yaw = -0.31, pitch = 0.30, dist = 1731, fov = 21, ty = 231, tx = 38, near = 0.25 } }, tags = { regions = { "kandarin" }, location = { "varrock", "fort_forinthry" }, skills = { "farming" }, category = { "dragon" }, membership = { "f2p" } } },
 }
 
 return Set

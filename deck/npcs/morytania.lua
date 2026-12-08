@@ -84,6 +84,8 @@ Set.cards = {
         art = { npc = "AHOY_CRONE", anim = 808, cam = { yaw = 0.44, dist = 860, fov = 30, ty = 600, near = 0.25 } },
         tags = { location = { "slayer_tower", "the_last_call", "city_of_um" }, category = { "humanoid", "witch" }, membership = { "p2p" } },
     },
+    { id = "sorebones", name = "Sorebones", rarity = "uncommon", desc = "Bedside manner is a little lacking, I think.", art = { npc = "BRAIN_SAWBONES_1", anim = 5641, cam = { yaw = 0.20, dist = 860, fov = 30, ty = 600, near = 0.25 } }, tags = { location = { "harmony_island" }, skills = { "farming" }, category = { "undead", "pirate", "monster" }, membership = { "p2p" } } },
+    { id = "strange_old_man", name = "Strange Old Man", rarity = "uncommon", desc = "Wonder how long he's been here...", art = { npc = "BARROWS_OLDMAN", anim = 23756, cam = { yaw = -0.20, dist = 3258, fov = 10, ty = 600, near = 0.25 } }, tags = { location = { "barrows" }, skills = { "farming" }, category = { "humanoid" }, membership = { "p2p" } } },
 }
 
 return Set

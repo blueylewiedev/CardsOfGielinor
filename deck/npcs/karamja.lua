@@ -180,6 +180,8 @@ Set.cards = {
         tags = { regions = { "misthalin" }, location = { "fisher_realm", "behind_the_scenes_location" }, category = { "giant", "boss", "monster" }, membership = { "p2p" } },
     },
     { id = "pirate", name = "Pirate", rarity = "common", desc = "Avast ye scurvy land lubbers!", art = { npc = "PIRATE3", anim = 7188, cam = { pitch = 0.15, dist = 859, ty = 480 } }, tags = { regions = { "asgarnia" }, location = { "brimhaven" }, category = { "humanoid", "pirate", "monster" }, membership = { "p2p" } } },
+    { id = "tzhaarhurzuh", name = "TzHaar-Hur-Zuh", rarity = "common", desc = "Maybe it'll look after my possessions.", art = { npc = "TZHAAR_BANKER", anim = 16177, cam = { yaw = -0.42, dist = 1676, fov = 30, ty = 335, tx = 39, near = 0.25 } }, tags = { location = { "tzhaar_city" }, skills = { "farming" }, category = { "tzhaar", "banker" }, membership = { "p2p" } } },
+    { id = "tzhaarmejjal", name = "TzHaar-Mej-Jal", rarity = "common", desc = "This Mej runs the Fight Cave.", art = { npc = "TZHAAR_FIGHTCAVE_MASTER", anim = 16125, cam = { yaw = 0.20, dist = 2028, fov = 30, ty = 665, tx = -14, near = 0.25 } }, tags = { location = { "tzhaar_city" }, skills = { "farming" }, category = { "tzhaar" }, membership = { "p2p" } } },
 }
 
 return Set

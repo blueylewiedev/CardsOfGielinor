@@ -18,8 +18,8 @@ Set.cards = {
         tags = { regions = { "wilderness" }, location = { "arandar", "chaos_tunnels" }, category = { "animal", "monster" }, membership = { "p2p" } },
     },
     
-
-
+    { id = "amaethwr", name = "Amaethwr", rarity = "common", desc = "Perhaps this gardener might look after your crops for you.", art = { npc = "PAWYA_ELF_GARDENER", anim = 15847, cam = { yaw = 0.20, dist = 860, fov = 30, ty = 600, near = 0.25 } }, tags = { location = { "lletya" }, skills = { "farming" }, category = { "humanoid", "shopkeeper" }, membership = { "p2p" } } },
+    { id = "gorajo_hoardstalker_2", name = "Gorajo hoardstalker", rarity = "common", desc = "A dealer of cards.", art = { npc = "ELFCITY_GORAJO", anim = 19687, cam = { pitch = 0.30, dist = 1137, fov = 35, ty = 360 } }, tags = { regions = { "wilderness" }, location = { "gorajo_hoardstalker_dungeon", "daemonheim", "prifddinas" }, skills = { "farming" }, category = { "gorajo" }, membership = { "f2p" } } },
 }
 
 return Set

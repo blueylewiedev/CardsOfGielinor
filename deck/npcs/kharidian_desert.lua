@@ -116,6 +116,7 @@ Set.cards = {
     },
     { id = "slasher_demon", name = "Slasher Demon", rarity = "uncommon", desc = "Skilled demonic slasher.", art = { npc = "HLM_RIPPER_ELITE", anim = 27766, cam = { yaw = -0.47, pitch = 0.40, dist = 3568, fov = 20, ty = 310, tx = -15, near = 0.25 } }, tags = { regions = { "wilderness" }, skills = { "slayer" }, category = { "chthonian", "monster" }, membership = { "p2p" } } },
     { id = "the_curator", name = "The Curator", rarity = "uncommon", desc = "A collector, dedicated to discovering and archiving tales.", art = { npc = "GWD2_MINIQUEST_CURATOR_VIS", anim = 18019, cam = { yaw = 0.20, dist = 860, fov = 30, ty = 600, near = 0.50 } }, tags = { regions = { "asgarnia" }, location = { "burthorpe", "heart_of_gielinor" }, category = { "humanoid", "shopkeeper" }, membership = { "f2p" } } },
+    { id = "zahra_menaphos", name = "Zahra (Menaphos)", rarity = "common", desc = "This gardener might look after your cactus for you.", art = { npc = "FARMING_MENAPHOS_GARDENER", anim = 18038, cam = { yaw = 0.35, dist = 860, fov = 30, ty = 600, near = 0.25 } }, tags = { location = { "menaphos", "imperial_district" }, skills = { "farming" }, category = { "humanoid", "shopkeeper" }, membership = { "p2p" } } },
 }
 
 return Set
